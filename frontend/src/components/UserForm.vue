@@ -149,7 +149,6 @@ defineExpose({ resetForm });
             :disabled="loading"
             @click="showPassword = !showPassword"
           >
-            <!-- Se estiver usando sua imagem local (ajuste o caminho/extensão): -->
             <img class="olho-senha"
               :src="showPassword ? olhoInvisivel : olhoVisivel"
               alt="Alternar visibilidade da senha"
