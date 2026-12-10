@@ -108,6 +108,7 @@ defineExpose({ resetForm });
           type="text"
           placeholder="Mínimo 3 caracteres"
           minlength="3"
+          maxlength="20"
           required
           :disabled="loading"
         />

@@ -1,5 +1,6 @@
 <script setup>
-import { ref, computed } from 'vue';
+import { ref, computed, watch } from 'vue';
+import Paginacao from './Paginacao.vue';
 
 const props = defineProps({
   users: {
@@ -34,6 +35,23 @@ function onClear() {
   searchTerm.value = '';
   emit('clearSearch');
 }
+
+const pagina = ref(1);
+const paginacao = ref(3);
+
+const filteredUsersPaginado = computed(() => {
+  const inicioPaginacao = (pagina.value - 1) * paginacao.value;
+  const fimPaginacao = inicioPaginacao + paginacao.value;
+
+  return filteredUsers.value.slice(inicioPaginacao,fimPaginacao)
+});
+
+watch([statusFilter, searchTerm, paginacao], (novoValor) => {
+  pagina.value = 1;
+  const quantidadeLinhas = Number(novoValor);
+  console.log(`${quantidadeLinhas}`);
+});
+
 </script>
 
 <template>
@@ -97,7 +115,7 @@ function onClear() {
           </tr>
         </thead>
         <tbody>
-          <tr v-for="user in filteredUsers" :key="user.id">
+          <tr v-for="user in filteredUsersPaginado" :key="user.id">
             <td>#{{ user.id }}</td>
             <td>{{ user.name }}</td>
             <td>{{ user.login }}</td>
@@ -127,13 +145,21 @@ function onClear() {
         </tbody>
       </table>
     </div>
+    <div>
+      <Paginacao 
+        v-model:pagina="pagina"
+        v-model:paginacao="paginacao"
+        :total-registros="filteredUsers.length">
+      </Paginacao>
+    </div>
   </div>
+  <span>Quantidade de usuários: {{ filteredUsers.length }}</span> 
 </template>
 
 <style scoped>
 .list-card {
   background: var(--bg-surface);
-  padding: 1.5rem;
+  padding: 1rem;
   border-radius: 10px;
   border: 1px solid var(--border-color);
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
@@ -314,5 +340,22 @@ tbody tr:hover {
   max-width: 100%;
   -webkit-overflow-scrolling: touch;
   }
+}
+</style>
+
+<style>
+.html-select {
+  padding: 0.25rem 0.60rem;
+  background: var(--bg-input);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.html-select:focus {
+  outline: none;
+  border-color: var(--accent-primary);
 }
 </style>

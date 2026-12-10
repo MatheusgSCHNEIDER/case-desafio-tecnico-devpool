@@ -7,6 +7,7 @@ const PORT = 3000;
 
 app.use(cors()); 
 //Se eu tivesse o dominio oficial eu passaria ele aqui, para o Back só receber as requisições dele. 
+//app.use(cors({origin: 'http://localhost:5173'}));
 app.use(express.json());
 
 app.get('/health', (req, res) => {

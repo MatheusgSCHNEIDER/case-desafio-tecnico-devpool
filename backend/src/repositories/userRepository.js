@@ -2,12 +2,12 @@ import db from '../database/connection.js';
 
 export const userRepository = {
   findAll() {
-    return db.prepare('SELECT id, name, email, login, active FROM users').all();
+    return db.prepare('SELECT id, name, email, login, active FROM users ORDER BY id DESC').all();
   },
 
   getUserByNameEmailLogin(term){
     const pattern = `%${term}%`;
-    return db.prepare('SELECT id, name, email, login, active FROM users WHERE name like ? or email like ? or login like ?').all(pattern, pattern, pattern);
+    return db.prepare('SELECT id, name, email, login, active FROM users WHERE name like ? or email like ? or login like ? ORDER BY id DESC').all(pattern, pattern, pattern);
   },
 
   findById(id) {

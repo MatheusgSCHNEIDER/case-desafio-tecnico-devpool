@@ -13,7 +13,8 @@ const createUserSchema = z.object({
   login: z
     .string({ required_error: 'O login é obrigatório.' })
     .trim()
-    .min(3, 'O login deve conter no mínimo 3 caracteres.'),
+    .min(3, 'O login deve conter no mínimo 3 caracteres.')
+    .max(20, 'O Login não pode conter mais de 20 caracteres'),
   password: z
     .string({ required_error: 'A senha é obrigatória.' })
     .min(8, 'Senha com mínimo de 8 caracteres, contendo pelo menos uma letra maiúscula e minúscula e um número.')
